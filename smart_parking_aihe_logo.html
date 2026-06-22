@@ -1,0 +1,1002 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g900:#0a2e0a;--g800:#14520f;--g700:#1a6b13;--g600:#217a18;--g500:#2d9e20;--g400:#3db82e;--g300:#6dcf60;--g200:#a8e8a0;--g100:#d4f5d0;--g50:#f0fdf0;
+  --white:#ffffff;--gray50:#f8f9fa;--gray100:#f1f3f4;--gray200:#e8eaed;--gray300:#dadce0;--gray400:#bdc1c6;--gray500:#9aa0a6;--gray600:#80868b;--gray700:#5f6368;--gray800:#3c4043;--gray900:#202124;
+  --red:#c62828;--amber:#e65100;--blue:#1565c0;
+}
+body{font-family:system-ui,-apple-system,sans-serif;font-size:14px;background:var(--gray50);color:var(--gray900)}
+.app{min-height:600px;background:var(--gray50)}
+.screen{display:none;min-height:600px}
+.screen.active{display:block}
+
+/* NAV */
+.navbar{background:var(--g800);color:#fff;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:58px}
+.aihe-logo{display:flex;align-items:center;gap:10px}
+.aihe-shield{width:36px;height:36px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aihe-shield svg{width:28px;height:28px}
+.aihe-text{display:flex;flex-direction:column;line-height:1.1}
+.aihe-text .t1{font-size:11px;font-weight:700;color:#fff;letter-spacing:.5px}
+.aihe-text .t2{font-size:9px;color:rgba(255,255,255,0.75);letter-spacing:.3px;font-weight:400}
+.aihe-divider{width:1px;height:28px;background:rgba(255,255,255,0.3);margin:0 10px}
+.aihe-system{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
+.nav-links{display:flex;gap:4px}
+.nav-btn{background:transparent;border:none;color:rgba(255,255,255,0.8);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;transition:background .15s}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,0.15);color:#fff}
+.nav-btn i{font-size:16px}
+.sidebar{background:var(--g900);width:200px;min-height:542px;padding:1rem 0;position:absolute;top:58px;left:0}
+.sidebar-brand{padding:10px 16px 14px;border-bottom:0.5px solid rgba(255,255,255,0.1);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sidebar-brand img{height:22px}
+.sidebar-btn{display:flex;align-items:center;gap:10px;padding:10px 16px;color:rgba(255,255,255,0.75);cursor:pointer;border:none;background:transparent;width:100%;font-size:13px;transition:background .15s}
+.sidebar-btn:hover,.sidebar-btn.active{background:rgba(255,255,255,0.1);color:#fff;border-left:3px solid var(--g300)}
+.sidebar-btn i{font-size:17px}
+.content-with-sidebar{display:flex;position:relative}
+.main-content{flex:1;margin-left:200px;padding:1.5rem}
+
+/* CARDS */
+.card{background:var(--white);border-radius:10px;border:0.5px solid var(--gray300);padding:1.25rem;margin-bottom:1rem}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:500;color:var(--gray800)}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1rem}
+.stat-card{background:var(--white);border-radius:8px;border:0.5px solid var(--gray300);padding:1rem;text-align:center}
+.stat-val{font-size:28px;font-weight:500;color:var(--g700)}
+.stat-label{font-size:12px;color:var(--gray600);margin-top:4px}
+.stat-card.available .stat-val{color:var(--g600)}
+.stat-card.occupied .stat-val{color:var(--red)}
+.stat-card.pwd .stat-val{color:var(--blue)}
+.stat-card.warning .stat-val{color:var(--amber)}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:7px;border:none;cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-primary{background:var(--g700);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--g600);color:var(--g700)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--gray300);color:var(--gray700)}
+
+/* FORMS */
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--gray700);margin-bottom:6px}
+.form-control{width:100%;padding:9px 12px;border:1px solid var(--gray300);border-radius:7px;font-size:14px;outline:none;transition:border .15s;background:var(--white)}
+.form-control:focus{border-color:var(--g500)}
+select.form-control{cursor:pointer}
+
+/* BADGES */
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.badge-success{background:var(--g100);color:var(--g800)}
+.badge-danger{background:#ffebee;color:var(--red)}
+.badge-warning{background:#fff3e0;color:var(--amber)}
+.badge-info{background:#e3f2fd;color:var(--blue)}
+.badge-gray{background:var(--gray100);color:var(--gray700)}
+
+/* TABLES */
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--gray200);color:var(--gray600);font-weight:500;background:var(--gray50)}
+.table td{padding:10px 12px;border-bottom:0.5px solid var(--gray100);vertical-align:middle}
+.table tr:hover td{background:var(--g50)}
+
+/* PARKING GRID */
+.parking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:1rem 0}
+.bay{border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.bay:hover{transform:scale(1.05)}
+.bay.available{background:var(--g100);border-color:var(--g400)}
+.bay.occupied{background:#ffebee;border-color:#ef9a9a}
+.bay.pwd{background:#e3f2fd;border-color:#90caf9}
+.bay.selected{border-color:var(--g700);box-shadow:0 0 0 3px rgba(29,122,24,.2)}
+.bay-num{font-weight:500;font-size:14px}
+.bay-type{font-size:10px;color:var(--gray600);margin-top:2px}
+
+/* MODAL OVERLAY */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:12px;padding:1.5rem;width:90%;max-width:420px;max-height:80vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.modal-title{font-size:16px;font-weight:500}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--gray600);font-size:20px;padding:0}
+
+/* AUTH */
+.auth-container{min-height:600px;display:flex;align-items:center;justify-content:center;background:var(--g900);padding:2rem}
+.auth-card{background:var(--white);border-radius:14px;padding:2rem;width:100%;max-width:390px}
+.auth-logo{text-align:center;margin-bottom:1.5rem}
+.auth-shield{width:64px;height:64px;background:#1a6b13;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.auth-shield svg{width:48px;height:48px}
+.auth-logo h2{font-size:18px;font-weight:700;color:#1a6b13;letter-spacing:.3px;margin-bottom:2px}
+.auth-logo .auth-sub{font-size:11px;color:var(--gray600);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.auth-logo .auth-system{font-size:14px;color:var(--gray700);margin-top:8px;padding-top:8px;border-top:1px solid var(--gray200)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--g800);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;z-index:2000;display:none;align-items:center;gap:8px}
+.toast.show{display:flex}
+.toast.error{background:var(--red)}
+.toast.warn{background:var(--amber)}
+
+/* PAGE HEADERS */
+.page-header{margin-bottom:1.5rem}
+.page-header h1{font-size:20px;font-weight:500;color:var(--g900)}
+.page-header p{font-size:13px;color:var(--gray600);margin-top:4px}
+.breadcrumb{font-size:12px;color:var(--gray500);margin-bottom:6px}
+.breadcrumb span{color:var(--g600)}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:8px;margin-bottom:1rem}
+.search-bar .form-control{flex:1}
+
+/* STATUS DOT */
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.dot-green{background:var(--g500)}
+.dot-red{background:var(--red)}
+.dot-blue{background:var(--blue)}
+.dot-amber{background:var(--amber)}
+
+/* WELCOME BANNER */
+.banner{background:var(--g800);color:#fff;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.banner h2{font-size:17px;font-weight:500}
+.banner p{font-size:13px;opacity:.8;margin-top:4px}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray700)}
+.legend-box{width:14px;height:14px;border-radius:3px}
+.lg-avail{background:var(--g200);border:1px solid var(--g400)}
+.lg-occ{background:#ffcdd2;border:1px solid #ef9a9a}
+.lg-pwd{background:#bbdefb;border:1px solid #90caf9}
+
+/* STEPS */
+.steps{display:flex;gap:0;margin-bottom:1.5rem}
+.step{flex:1;text-align:center;font-size:12px;padding:8px 4px;border-bottom:3px solid var(--gray200);color:var(--gray500)}
+.step.done{border-color:var(--g500);color:var(--g700)}
+.step.active{border-color:var(--g700);color:var(--g800);font-weight:500}
+
+/* CONFIRMATION */
+.confirm-icon{text-align:center;padding:1rem 0}
+.confirm-icon i{font-size:48px;color:var(--g600)}
+
+/* UPLOAD */
+.upload-area{border:2px dashed var(--gray300);border-radius:8px;padding:2rem;text-align:center;cursor:pointer;transition:border-color .15s}
+.upload-area:hover{border-color:var(--g500)}
+.upload-area i{font-size:32px;color:var(--gray400)}
+.upload-area p{color:var(--gray600);margin-top:8px;font-size:13px}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:4px;margin-bottom:1rem;background:var(--gray100);padding:4px;border-radius:8px;width:fit-content}
+.ftab{padding:6px 14px;border-radius:6px;border:none;background:transparent;cursor:pointer;font-size:13px;color:var(--gray600);transition:background .15s}
+.ftab.active{background:var(--white);color:var(--g700);font-weight:500}
+
+/* PROGRESS BAR */
+.progress{background:var(--gray200);border-radius:999px;height:8px;overflow:hidden;margin-top:8px}
+.progress-bar{height:100%;background:var(--g600);border-radius:999px}
+</style>
+
+<!-- AIHE Shield SVG reused via template -->
+<template id="shield-tpl">
+<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 4 L96 22 L96 62 C96 88 50 116 50 116 C50 116 4 88 4 62 L4 22 Z" fill="#1a6b13"/>
+  <text x="50" y="80" text-anchor="middle" font-family="serif" font-weight="700" font-size="68" fill="white">A</text>
+</svg>
+</template>
+
+<div class="app" id="app">
+
+<!-- LOGIN -->
+<div class="screen active" id="screen-login">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-shield" id="login-shield"></div>
+        <h2>AUSTRALIAN INSTITUTE</h2>
+        <div class="auth-sub">of Higher Education</div>
+        <div class="auth-system"><i class="ti ti-parking" aria-hidden="true" style="color:var(--g600)"></i> Smart Parking System</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-control" type="email" placeholder="student@aihe.edu.au">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" placeholder="Enter password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px" onclick="loginUser()">
+        <i class="ti ti-login" aria-hidden="true"></i> Sign in
+      </button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-bottom:16px" onclick="go('screen-login-admin')">
+        <i class="ti ti-shield" aria-hidden="true"></i> Sign in as Administrator
+      </button>
+      <div style="text-align:center;font-size:13px;color:var(--gray600)">
+        Don't have an account? <a href="#" onclick="go('screen-register');return false" style="color:var(--g600);font-weight:500">Register here</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="screen" id="screen-login-admin">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-shield" id="admin-login-shield"></div>
+        <h2>AUSTRALIAN INSTITUTE</h2>
+        <div class="auth-sub">of Higher Education</div>
+        <div class="auth-system"><i class="ti ti-shield-check" aria-hidden="true" style="color:var(--g600)"></i> Admin Portal</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Admin email</label>
+        <input class="form-control" type="email" placeholder="admin@aihe.edu.au">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" placeholder="Enter password">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;background:var(--g900)" onclick="loginAdmin()">
+        <i class="ti ti-login" aria-hidden="true"></i> Admin sign in
+      </button>
+      <div style="text-align:center;font-size:13px;color:var(--gray600)">
+        <a href="#" onclick="go('screen-login');return false" style="color:var(--g600)">← Back to user login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="screen" id="screen-register">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-shield" id="reg-shield"></div>
+        <h2>AUSTRALIAN INSTITUTE</h2>
+        <div class="auth-sub">of Higher Education</div>
+        <div class="auth-system"><i class="ti ti-user-plus" aria-hidden="true" style="color:var(--g600)"></i> Create account</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="form-group"><label class="form-label">First name</label><input class="form-control" placeholder="Jane"></div>
+        <div class="form-group"><label class="form-label">Last name</label><input class="form-control" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Student / Staff ID</label><input class="form-control" placeholder="STU-2024-001"></div>
+      <div class="form-group"><label class="form-label">Email address</label><input class="form-control" type="email" placeholder="jane.doe@aihe.edu.au"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-control" type="password" placeholder="Create a strong password"></div>
+      <div class="form-group"><label class="form-label">Confirm password</label><input class="form-control" type="password" placeholder="Repeat password"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px" onclick="registerUser()">
+        <i class="ti ti-user-check" aria-hidden="true"></i> Create account
+      </button>
+      <div style="text-align:center;font-size:13px;color:var(--gray600)">
+        Already registered? <a href="#" onclick="go('screen-login');return false" style="color:var(--g600);font-weight:500">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div class="screen" id="screen-dashboard">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-dash"></div>
+      <div class="aihe-text">
+        <span class="t1">AUSTRALIAN INSTITUTE</span>
+        <span class="t2">OF HIGHER EDUCATION</span>
+      </div>
+      <div class="aihe-divider"></div>
+      <span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn" onclick="userNav('screen-booking',this)"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Book</button>
+      <button class="nav-btn" onclick="userNav('screen-vehicles',this)"><i class="ti ti-car" aria-hidden="true"></i> Vehicles</button>
+      <button class="nav-btn" onclick="userNav('screen-history',this)"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn" onclick="userNav('screen-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD</button>
+      <button class="nav-btn" onclick="logOut()" style="color:rgba(255,255,255,0.6);margin-left:8px"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:900px;margin:0 auto">
+    <div class="banner">
+      <div>
+        <h2><i class="ti ti-wave-sine" aria-hidden="true"></i> Good morning, Jane!</h2>
+        <p>AIHE Campus Parking — Monday, 23 June 2026</p>
+      </div>
+      <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)" onclick="userNav('screen-booking',null)">
+        <i class="ti ti-calendar-plus" aria-hidden="true"></i> Book now
+      </button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val">124</div><div class="stat-label">Total bays</div></div>
+      <div class="stat-card available"><div class="stat-val">67</div><div class="stat-label">Available</div></div>
+      <div class="stat-card occupied"><div class="stat-val">45</div><div class="stat-label">Occupied</div></div>
+      <div class="stat-card pwd"><div class="stat-val">12</div><div class="stat-label">PWD reserved</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title"><i class="ti ti-map" aria-hidden="true"></i> Real-time parking map — Block A</span>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-box lg-avail"></span>Available</span>
+          <span class="legend-item"><span class="legend-box lg-occ"></span>Occupied</span>
+          <span class="legend-item"><span class="legend-box lg-pwd"></span>PWD</span>
+        </div>
+      </div>
+      <div class="parking-grid" id="dash-grid"></div>
+      <button class="btn btn-primary btn-sm" onclick="userNav('screen-booking',null)" style="margin-top:8px">
+        <i class="ti ti-arrow-right" aria-hidden="true"></i> Book a bay
+      </button>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title"><i class="ti ti-bookmark" aria-hidden="true"></i> Your active bookings</span>
+        <button class="btn btn-sm btn-ghost" onclick="userNav('screen-history',null)">View all</button>
+      </div>
+      <table class="table">
+        <thead><tr><th>Booking ID</th><th>Bay</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>BK-20240623</strong></td><td>A-07</td><td>23 Jun 2026</td><td>08:00–17:00</td>
+            <td><span class="badge badge-success"><span class="dot dot-green"></span>Active</span></td>
+            <td><button class="btn btn-sm btn-danger" onclick="showToast('Booking BK-20240623 cancelled','error')">Cancel</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Occupancy overview</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="font-size:12px;color:var(--gray600);margin-bottom:4px">Block A</div><div style="font-size:13px;font-weight:500">54% occupied</div><div class="progress"><div class="progress-bar" style="width:54%"></div></div></div>
+        <div><div style="font-size:12px;color:var(--gray600);margin-bottom:4px">Block B</div><div style="font-size:13px;font-weight:500">72% occupied</div><div class="progress"><div class="progress-bar" style="width:72%"></div></div></div>
+        <div><div style="font-size:12px;color:var(--gray600);margin-bottom:4px">Block C</div><div style="font-size:13px;font-weight:500">31% occupied</div><div class="progress"><div class="progress-bar" style="width:31%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="screen" id="screen-booking">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-book"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn active"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Book</button>
+      <button class="nav-btn" onclick="userNav('screen-vehicles',this)"><i class="ti ti-car" aria-hidden="true"></i> Vehicles</button>
+      <button class="nav-btn" onclick="userNav('screen-history',this)"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn" onclick="userNav('screen-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD</button>
+      <button class="nav-btn" onclick="logOut()" style="color:rgba(255,255,255,0.6)"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:800px;margin:0 auto">
+    <div class="page-header">
+      <div class="breadcrumb">Dashboard → <span>Book parking</span></div>
+      <h1>Reserve a parking bay</h1>
+      <p>Select your vehicle, bay, and preferred time slot</p>
+    </div>
+    <div class="steps">
+      <div class="step active" id="step1-label">1. Details</div>
+      <div class="step" id="step2-label">2. Select bay</div>
+      <div class="step" id="step3-label">3. Confirm</div>
+    </div>
+    <div id="book-step1">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">Booking details</div>
+        <div class="form-group"><label class="form-label">Select vehicle</label>
+          <select class="form-control"><option>Toyota Corolla — ABC-1234 (Sedan)</option><option>Honda Civic — XYZ-5678 (Sedan)</option><option>+ Register new vehicle</option></select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date" value="2026-06-23"></div>
+          <div class="form-group"><label class="form-label">Duration</label><select class="form-control"><option>1 hour</option><option>2 hours</option><option selected>Full day (08:00–17:00)</option><option>Custom time</option></select></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group"><label class="form-label">Start time</label><input class="form-control" type="time" value="08:00"></div>
+          <div class="form-group"><label class="form-label">End time</label><input class="form-control" type="time" value="17:00"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Parking block</label>
+          <select class="form-control"><option>Block A — Engineering (67 available)</option><option>Block B — Science (23 available)</option><option>Block C — Main Building (44 available)</option></select></div>
+        <button class="btn btn-primary" onclick="bookStep2()"><i class="ti ti-arrow-right" aria-hidden="true"></i> Next: Choose bay</button>
+      </div>
+    </div>
+    <div id="book-step2" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Block A — Select a bay</span>
+          <div class="legend"><span class="legend-item"><span class="legend-box lg-avail"></span>Available</span><span class="legend-item"><span class="legend-box lg-occ"></span>Occupied</span><span class="legend-item"><span class="legend-box lg-pwd"></span>PWD</span></div>
+        </div>
+        <div class="parking-grid" id="book-grid"></div>
+        <div style="margin-top:12px;padding:10px 12px;background:var(--g50);border-radius:8px;font-size:13px" id="selected-bay-info">
+          <i class="ti ti-info-circle" aria-hidden="true"></i> Click an available bay to select it
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="bookBack()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="btn btn-primary" id="btn-confirm-bay" onclick="bookStep3()" disabled><i class="ti ti-check" aria-hidden="true"></i> Confirm selection</button>
+      </div>
+    </div>
+    <div id="book-step3" style="display:none">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">Review & confirm booking</div>
+        <table class="table" style="margin-bottom:1rem">
+          <tr><td style="color:var(--gray600);width:140px">Vehicle</td><td><strong>Toyota Corolla — ABC-1234</strong></td></tr>
+          <tr><td style="color:var(--gray600)">Bay</td><td><strong id="confirm-bay-num">A-05</strong></td></tr>
+          <tr><td style="color:var(--gray600)">Date</td><td>23 June 2026</td></tr>
+          <tr><td style="color:var(--gray600)">Time</td><td>08:00–17:00</td></tr>
+          <tr><td style="color:var(--gray600)">Block</td><td>Block A — Engineering</td></tr>
+          <tr><td style="color:var(--gray600)">Fee</td><td style="color:var(--g700);font-weight:500">Free (Student)</td></tr>
+        </table>
+        <div style="background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:1rem;color:var(--g800)">
+          <i class="ti ti-info-circle" aria-hidden="true"></i> Reservations must be cancelled at least 30 minutes before start time.
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="bookBack2()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+          <button class="btn btn-primary" onclick="confirmBooking()"><i class="ti ti-check" aria-hidden="true"></i> Confirm booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING CONFIRMATION -->
+<div class="screen" id="screen-confirmation">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-conf"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn" onclick="userNav('screen-history',this)"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:600px;margin:0 auto">
+    <div class="card" style="text-align:center">
+      <div class="confirm-icon"><i class="ti ti-circle-check" style="color:var(--g600)" aria-hidden="true"></i></div>
+      <h2 style="color:var(--g800);margin-bottom:8px">Booking confirmed!</h2>
+      <p style="color:var(--gray600);margin-bottom:1.5rem;font-size:13px">Your parking bay has been reserved successfully</p>
+      <div style="background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:1.25rem;text-align:left;margin-bottom:1.5rem">
+        <div style="text-align:center;margin-bottom:1rem">
+          <div style="font-size:12px;color:var(--gray600)">Booking ID</div>
+          <div style="font-size:22px;font-weight:500;color:var(--g800);letter-spacing:1px" id="conf-id">BK-20240623-A05</div>
+        </div>
+        <table class="table">
+          <tr><td style="color:var(--gray600)">Bay number</td><td style="font-weight:500" id="conf-bay">A-05</td></tr>
+          <tr><td style="color:var(--gray600)">Date</td><td>23 June 2026</td></tr>
+          <tr><td style="color:var(--gray600)">Time</td><td>08:00–17:00</td></tr>
+          <tr><td style="color:var(--gray600)">Status</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+          <tr><td style="color:var(--gray600)">Vehicle</td><td>Toyota Corolla — ABC-1234</td></tr>
+        </table>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="userNav('screen-dashboard',null)"><i class="ti ti-home" aria-hidden="true"></i> Go to dashboard</button>
+        <button class="btn btn-outline" onclick="userNav('screen-history',null)"><i class="ti ti-history" aria-hidden="true"></i> View bookings</button>
+        <button class="btn btn-ghost" onclick="showToast('Booking cancelled successfully','error');userNav('screen-dashboard',null)"><i class="ti ti-x" aria-hidden="true"></i> Cancel booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VEHICLES -->
+<div class="screen" id="screen-vehicles">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-veh"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn" onclick="userNav('screen-booking',this)"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Book</button>
+      <button class="nav-btn active"><i class="ti ti-car" aria-hidden="true"></i> Vehicles</button>
+      <button class="nav-btn" onclick="userNav('screen-history',this)"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn" onclick="userNav('screen-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD</button>
+      <button class="nav-btn" onclick="logOut()" style="color:rgba(255,255,255,0.6)"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:800px;margin:0 auto">
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="breadcrumb">Dashboard → <span>Vehicles</span></div>
+        <h1>My vehicles</h1><p>Manage registered vehicles for parking</p>
+      </div>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-add-vehicle').classList.add('show')"><i class="ti ti-plus" aria-hidden="true"></i> Register vehicle</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="table">
+        <thead><tr><th>Vehicle ID</th><th>Plate number</th><th>Type</th><th>Make/Model</th><th>Colour</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-gray">VH-001</span></td><td><strong>ABC-1234</strong></td><td>Sedan</td><td>Toyota Corolla</td><td>White</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Edit mode opened','')"><i class="ti ti-edit" aria-hidden="true"></i></button> <button class="btn btn-sm btn-danger" onclick="showToast('Vehicle removed','error')"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>
+          <tr><td><span class="badge badge-gray">VH-002</span></td><td><strong>XYZ-5678</strong></td><td>Sedan</td><td>Honda Civic</td><td>Silver</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Edit mode opened','')"><i class="ti ti-edit" aria-hidden="true"></i></button> <button class="btn btn-sm btn-danger" onclick="showToast('Vehicle removed','error')"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="screen" id="screen-history">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-hist"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn" onclick="userNav('screen-booking',this)"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Book</button>
+      <button class="nav-btn" onclick="userNav('screen-vehicles',this)"><i class="ti ti-car" aria-hidden="true"></i> Vehicles</button>
+      <button class="nav-btn active"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn" onclick="userNav('screen-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD</button>
+      <button class="nav-btn" onclick="logOut()" style="color:rgba(255,255,255,0.6)"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:900px;margin:0 auto">
+    <div class="page-header">
+      <div class="breadcrumb">Dashboard → <span>Booking history</span></div>
+      <h1>Booking history</h1><p>All your past and active reservations</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+      <div class="filter-tabs">
+        <button class="ftab active" onclick="filterHistory(this,'all')">All</button>
+        <button class="ftab" onclick="filterHistory(this,'active')">Active</button>
+        <button class="ftab" onclick="filterHistory(this,'completed')">Completed</button>
+        <button class="ftab" onclick="filterHistory(this,'cancelled')">Cancelled</button>
+      </div>
+      <input class="form-control" style="width:200px" placeholder="Search bookings…">
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="table">
+        <thead><tr><th>Booking ID</th><th>Bay</th><th>Date</th><th>Time</th><th>Vehicle</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="history-body">
+          <tr data-status="active"><td><strong>BK-20240623</strong></td><td>A-07</td><td>23 Jun 2026</td><td>08:00–17:00</td><td>ABC-1234</td><td><span class="badge badge-success"><span class="dot dot-green"></span>Active</span></td><td><button class="btn btn-sm btn-danger" onclick="showToast('Booking cancelled','error')">Cancel</button></td></tr>
+          <tr data-status="completed"><td><strong>BK-20240620</strong></td><td>B-12</td><td>20 Jun 2026</td><td>09:00–13:00</td><td>ABC-1234</td><td><span class="badge badge-info"><span class="dot dot-blue"></span>Completed</span></td><td><button class="btn btn-sm btn-ghost" onclick="go('screen-confirmation')">View</button></td></tr>
+          <tr data-status="cancelled"><td><strong>BK-20240618</strong></td><td>A-03</td><td>18 Jun 2026</td><td>07:00–12:00</td><td>XYZ-5678</td><td><span class="badge badge-danger"><span class="dot dot-red"></span>Cancelled</span></td><td>—</td></tr>
+          <tr data-status="completed"><td><strong>BK-20240610</strong></td><td>C-01</td><td>10 Jun 2026</td><td>08:00–17:00</td><td>XYZ-5678</td><td><span class="badge badge-info"><span class="dot dot-blue"></span>Completed</span></td><td><button class="btn btn-sm btn-ghost" onclick="go('screen-confirmation')">View</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PWD -->
+<div class="screen" id="screen-pwd">
+  <div class="navbar">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-pwd"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Smart Parking</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="userNav('screen-dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i> Home</button>
+      <button class="nav-btn" onclick="userNav('screen-booking',this)"><i class="ti ti-calendar-plus" aria-hidden="true"></i> Book</button>
+      <button class="nav-btn" onclick="userNav('screen-vehicles',this)"><i class="ti ti-car" aria-hidden="true"></i> Vehicles</button>
+      <button class="nav-btn" onclick="userNav('screen-history',this)"><i class="ti ti-history" aria-hidden="true"></i> History</button>
+      <button class="nav-btn active"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD</button>
+      <button class="nav-btn" onclick="logOut()" style="color:rgba(255,255,255,0.6)"><i class="ti ti-logout" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div style="padding:1.5rem;max-width:700px;margin:0 auto">
+    <div class="page-header">
+      <div class="breadcrumb">Dashboard → <span>PWD verification</span></div>
+      <h1>PWD parking eligibility</h1><p>Submit documents to apply for disability parking access</p>
+    </div>
+    <div class="card" style="background:var(--g50);border-color:var(--g200);margin-bottom:1rem">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <i class="ti ti-wheelchair" style="font-size:28px;color:var(--g600);flex-shrink:0" aria-hidden="true"></i>
+        <div>
+          <div style="font-weight:500;color:var(--g800);margin-bottom:4px">Current verification status</div>
+          <span class="badge badge-warning"><i class="ti ti-clock" aria-hidden="true"></i> Pending review</span>
+          <p style="font-size:12px;color:var(--gray600);margin-top:8px">Your application was submitted on 15 June 2026. The review team will process it within 3–5 business days.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:1rem">Submit / update documents</div>
+      <div class="form-group"><label class="form-label">Full name (as on PWD ID)</label><input class="form-control" value="Jane Doe"></div>
+      <div class="form-group"><label class="form-label">PWD ID number</label><input class="form-control" placeholder="PWD-2024-00001"></div>
+      <div class="form-group"><label class="form-label">Type of disability</label>
+        <select class="form-control"><option>Mobility impairment</option><option>Visual impairment</option><option>Hearing impairment</option><option>Other</option></select></div>
+      <div class="form-group"><label class="form-label">Supporting documents</label>
+        <div class="upload-area" onclick="showToast('File upload dialog opened','')">
+          <i class="ti ti-cloud-upload" aria-hidden="true"></i>
+          <p>Drag & drop or click to upload<br>PDF, JPG, PNG — max 5MB each</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;background:var(--gray100);border-radius:7px;padding:8px 12px;margin-bottom:1rem">
+        <i class="ti ti-file-check" style="color:var(--g600)" aria-hidden="true"></i>
+        <span style="font-size:13px;color:var(--gray700)">PWD_Certificate_Jane.pdf</span>
+        <button class="btn btn-sm btn-danger" style="margin-left:auto" onclick="showToast('File removed','error')"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <button class="btn btn-primary" onclick="showToast('Application submitted for review!','')"><i class="ti ti-send" aria-hidden="true"></i> Submit application</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="screen" id="screen-admin">
+  <div class="navbar" style="background:var(--g900)">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-adm"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Admin Portal</span>
+    </div>
+    <div class="nav-links">
+      <span style="font-size:12px;color:rgba(255,255,255,0.6);margin-right:8px"><i class="ti ti-shield" aria-hidden="true"></i> Administrator</span>
+      <button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+  </div>
+  <div class="content-with-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <div style="width:22px;height:22px;flex-shrink:0" id="sb-shield-adm"></div>
+        <span style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:500">AIHE Admin</span>
+      </div>
+      <button class="sidebar-btn active" onclick="adminNav('screen-admin',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bays',this)"><i class="ti ti-parking" aria-hidden="true"></i> Parking bays</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bookings',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Bookings</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD verification</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-users',this)"><i class="ti ti-users" aria-hidden="true"></i> Users</button>
+      <div style="border-top:0.5px solid rgba(255,255,255,0.1);margin:12px 0"></div>
+      <button class="sidebar-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+    <div class="main-content">
+      <div class="page-header"><h1>Admin dashboard</h1><p>Real-time overview of AIHE campus parking</p></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="stat-val">124</div><div class="stat-label">Total bays</div></div>
+        <div class="stat-card available"><div class="stat-val">67</div><div class="stat-label">Available</div></div>
+        <div class="stat-card occupied"><div class="stat-val">45</div><div class="stat-label">Occupied</div></div>
+        <div class="stat-card"><div class="stat-val">12</div><div class="stat-label">Active bookings</div></div>
+        <div class="stat-card warning"><div class="stat-val">3</div><div class="stat-label">PWD pending</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Block occupancy</span></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Block A — Engineering</span><span style="color:var(--g700)">54%</span></div><div class="progress"><div class="progress-bar" style="width:54%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Block B — Science</span><span style="color:var(--amber)">72%</span></div><div class="progress"><div class="progress-bar" style="width:72%;background:var(--amber)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Block C — Main</span><span style="color:var(--g700)">31%</span></div><div class="progress"><div class="progress-bar" style="width:31%"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Quick actions</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-primary" onclick="adminNav('screen-admin-bays',null)"><i class="ti ti-plus" aria-hidden="true"></i> Add new parking bay</button>
+            <button class="btn btn-outline" onclick="adminNav('screen-admin-bookings',null)"><i class="ti ti-calendar" aria-hidden="true"></i> Manage bookings</button>
+            <button class="btn btn-amber" onclick="adminNav('screen-admin-pwd',null)"><i class="ti ti-wheelchair" aria-hidden="true"></i> Review PWD requests (3)</button>
+            <button class="btn btn-ghost" onclick="adminNav('screen-admin-users',null)"><i class="ti ti-users" aria-hidden="true"></i> Manage users</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent bookings</span><button class="btn btn-sm btn-ghost" onclick="adminNav('screen-admin-bookings',null)">View all</button></div>
+        <table class="table">
+          <thead><tr><th>Booking ID</th><th>User</th><th>Bay</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>BK-20240623</strong></td><td>Jane Doe</td><td>A-07</td><td>23 Jun 2026</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-danger" onclick="showToast('Booking cancelled by admin','error')">Cancel</button></td></tr>
+            <tr><td><strong>BK-20240622</strong></td><td>John Smith</td><td>B-03</td><td>22 Jun 2026</td><td><span class="badge badge-info">Completed</span></td><td>—</td></tr>
+            <tr><td><strong>BK-20240621</strong></td><td>Maria Santos</td><td>C-11</td><td>21 Jun 2026</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-primary" onclick="showToast('Booking approved','')">Approve</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN BAYS -->
+<div class="screen" id="screen-admin-bays">
+  <div class="navbar" style="background:var(--g900)">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-bays"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Admin Portal</span>
+    </div>
+    <div class="nav-links"><button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button></div>
+  </div>
+  <div class="content-with-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div style="width:22px;height:22px;flex-shrink:0" id="sb-shield-bays"></div><span style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:500">AIHE Admin</span></div>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="sidebar-btn active"><i class="ti ti-parking" aria-hidden="true"></i> Parking bays</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bookings',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Bookings</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD verification</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-users',this)"><i class="ti ti-users" aria-hidden="true"></i> Users</button>
+      <div style="border-top:0.5px solid rgba(255,255,255,0.1);margin:12px 0"></div>
+      <button class="sidebar-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+    <div class="main-content">
+      <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><h1>Parking bays</h1><p>Manage all campus parking bays</p></div>
+        <button class="btn btn-primary" onclick="document.getElementById('modal-add-bay').classList.add('show')"><i class="ti ti-plus" aria-hidden="true"></i> Add bay</button>
+      </div>
+      <div class="search-bar">
+        <input class="form-control" placeholder="Search by bay number or block…">
+        <select class="form-control" style="width:160px"><option>All types</option><option>Standard</option><option>PWD</option><option>Reserved</option></select>
+        <select class="form-control" style="width:160px"><option>All status</option><option>Available</option><option>Occupied</option><option>Maintenance</option></select>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Bay no.</th><th>Block</th><th>Type</th><th>Status</th><th>Occupant</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A-01</strong></td><td>A — Engineering</td><td>Standard</td><td><span class="badge badge-success"><span class="dot dot-green"></span>Available</span></td><td>—</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Bay A-01 updated','')"><i class="ti ti-edit" aria-hidden="true"></i></button> <button class="btn btn-sm btn-danger" onclick="showToast('Bay removed','error')"><i class="ti ti-trash" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>A-02</strong></td><td>A — Engineering</td><td>Standard</td><td><span class="badge badge-danger"><span class="dot dot-red"></span>Occupied</span></td><td>Jane Doe</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Bay A-02 updated','')"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>A-PWD-01</strong></td><td>A — Engineering</td><td>PWD</td><td><span class="badge badge-success"><span class="dot dot-green"></span>Available</span></td><td>—</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Bay updated','')"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>B-01</strong></td><td>B — Science</td><td>Standard</td><td><span class="badge badge-danger"><span class="dot dot-red"></span>Occupied</span></td><td>John Smith</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Bay updated','')"><i class="ti ti-edit" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>B-02</strong></td><td>B — Science</td><td>Reserved</td><td><span class="badge badge-warning"><span class="dot dot-amber"></span>Maintenance</span></td><td>—</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Status changed to Available','')"><i class="ti ti-refresh" aria-hidden="true"></i> Restore</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN BOOKINGS -->
+<div class="screen" id="screen-admin-bookings">
+  <div class="navbar" style="background:var(--g900)">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-abk"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Admin Portal</span>
+    </div>
+    <div class="nav-links"><button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button></div>
+  </div>
+  <div class="content-with-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div style="width:22px;height:22px;flex-shrink:0" id="sb-shield-abk"></div><span style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:500">AIHE Admin</span></div>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bays',this)"><i class="ti ti-parking" aria-hidden="true"></i> Parking bays</button>
+      <button class="sidebar-btn active"><i class="ti ti-calendar" aria-hidden="true"></i> Bookings</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD verification</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-users',this)"><i class="ti ti-users" aria-hidden="true"></i> Users</button>
+      <div style="border-top:0.5px solid rgba(255,255,255,0.1);margin:12px 0"></div>
+      <button class="sidebar-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+    <div class="main-content">
+      <div class="page-header"><h1>Booking management</h1><p>Monitor and manage all reservations</p></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card"><div class="stat-val">48</div><div class="stat-label">Total bookings</div></div>
+        <div class="stat-card available"><div class="stat-val">12</div><div class="stat-label">Active</div></div>
+        <div class="stat-card"><div class="stat-val">30</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card occupied"><div class="stat-val">6</div><div class="stat-label">Cancelled</div></div>
+      </div>
+      <div class="search-bar">
+        <input class="form-control" placeholder="Search by booking ID, user, or bay…">
+        <select class="form-control" style="width:160px"><option>All status</option><option>Active</option><option>Completed</option><option>Cancelled</option><option>Pending</option></select>
+        <input class="form-control" type="date" style="width:160px" value="2026-06-23">
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Booking ID</th><th>User</th><th>Bay</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>BK-20240623</strong></td><td>Jane Doe</td><td>A-07</td><td>23 Jun 2026</td><td>08:00–17:00</td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-sm btn-danger" onclick="showToast('Booking cancelled','error')">Cancel</button></td></tr>
+            <tr><td><strong>BK-20240622</strong></td><td>John Smith</td><td>B-03</td><td>22 Jun 2026</td><td>09:00–13:00</td><td><span class="badge badge-info">Completed</span></td><td>—</td></tr>
+            <tr><td><strong>BK-20240621</strong></td><td>Maria Santos</td><td>C-11</td><td>21 Jun 2026</td><td>07:00–12:00</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-primary" onclick="showToast('Booking approved','')">Approve</button> <button class="btn btn-sm btn-danger" onclick="showToast('Booking rejected','error')">Reject</button></td></tr>
+            <tr><td><strong>BK-20240620</strong></td><td>Carlos Reyes</td><td>A-03</td><td>20 Jun 2026</td><td>08:00–17:00</td><td><span class="badge badge-danger">Cancelled</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PWD -->
+<div class="screen" id="screen-admin-pwd">
+  <div class="navbar" style="background:var(--g900)">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-apwd"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Admin Portal</span>
+    </div>
+    <div class="nav-links"><button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button></div>
+  </div>
+  <div class="content-with-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div style="width:22px;height:22px;flex-shrink:0" id="sb-shield-apwd"></div><span style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:500">AIHE Admin</span></div>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bays',this)"><i class="ti ti-parking" aria-hidden="true"></i> Parking bays</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bookings',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Bookings</button>
+      <button class="sidebar-btn active"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD verification</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-users',this)"><i class="ti ti-users" aria-hidden="true"></i> Users</button>
+      <div style="border-top:0.5px solid rgba(255,255,255,0.1);margin:12px 0"></div>
+      <button class="sidebar-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+    <div class="main-content">
+      <div class="page-header"><h1>PWD verification</h1><p>Review and process disability parking applications</p></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-card warning"><div class="stat-val">3</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card available"><div class="stat-val">8</div><div class="stat-label">Approved</div></div>
+        <div class="stat-card occupied"><div class="stat-val">2</div><div class="stat-label">Rejected</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Applicant</th><th>PWD ID</th><th>Disability type</th><th>Submitted</th><th>Documents</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jane Doe</strong></td><td>PWD-2024-001</td><td>Mobility impairment</td><td>15 Jun 2026</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Opening document preview…','')"><i class="ti ti-file" aria-hidden="true"></i> View</button></td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-primary" onclick="approvePWD(this)" style="margin-right:4px"><i class="ti ti-check" aria-hidden="true"></i> Approve</button><button class="btn btn-sm btn-danger" onclick="rejectPWD(this)"><i class="ti ti-x" aria-hidden="true"></i> Reject</button></td></tr>
+            <tr><td><strong>Carlos Reyes</strong></td><td>PWD-2024-002</td><td>Visual impairment</td><td>18 Jun 2026</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Opening document preview…','')"><i class="ti ti-file" aria-hidden="true"></i> View</button></td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-primary" onclick="approvePWD(this)" style="margin-right:4px"><i class="ti ti-check" aria-hidden="true"></i> Approve</button><button class="btn btn-sm btn-danger" onclick="rejectPWD(this)"><i class="ti ti-x" aria-hidden="true"></i> Reject</button></td></tr>
+            <tr><td><strong>Ana Lim</strong></td><td>PWD-2024-003</td><td>Mobility impairment</td><td>20 Jun 2026</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Opening document preview…','')"><i class="ti ti-file" aria-hidden="true"></i> View</button></td><td><span class="badge badge-success">Approved</span></td><td>—</td></tr>
+            <tr><td><strong>Pedro Cruz</strong></td><td>PWD-2024-004</td><td>Other</td><td>10 Jun 2026</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('Opening document preview…','')"><i class="ti ti-file" aria-hidden="true"></i> View</button></td><td><span class="badge badge-danger">Rejected</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN USERS -->
+<div class="screen" id="screen-admin-users">
+  <div class="navbar" style="background:var(--g900)">
+    <div class="aihe-logo">
+      <div class="aihe-shield" id="nav-shield-ausr"></div>
+      <div class="aihe-text"><span class="t1">AUSTRALIAN INSTITUTE</span><span class="t2">OF HIGHER EDUCATION</span></div>
+      <div class="aihe-divider"></div><span class="aihe-system">Admin Portal</span>
+    </div>
+    <div class="nav-links"><button class="nav-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button></div>
+  </div>
+  <div class="content-with-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div style="width:22px;height:22px;flex-shrink:0" id="sb-shield-ausr"></div><span style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:500">AIHE Admin</span></div>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bays',this)"><i class="ti ti-parking" aria-hidden="true"></i> Parking bays</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-bookings',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Bookings</button>
+      <button class="sidebar-btn" onclick="adminNav('screen-admin-pwd',this)"><i class="ti ti-wheelchair" aria-hidden="true"></i> PWD verification</button>
+      <button class="sidebar-btn active"><i class="ti ti-users" aria-hidden="true"></i> Users</button>
+      <div style="border-top:0.5px solid rgba(255,255,255,0.1);margin:12px 0"></div>
+      <button class="sidebar-btn" onclick="logOut()"><i class="ti ti-logout" aria-hidden="true"></i> Sign out</button>
+    </div>
+    <div class="main-content">
+      <div class="page-header"><h1>User management</h1><p>All registered AIHE parking users</p></div>
+      <div class="search-bar">
+        <input class="form-control" placeholder="Search users…">
+        <select class="form-control" style="width:160px"><option>All roles</option><option>Student</option><option>Staff</option><option>PWD</option></select>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Name</th><th>ID</th><th>Email</th><th>Role</th><th>Vehicles</th><th>PWD</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jane Doe</strong></td><td>STU-001</td><td>jane@aihe.edu.au</td><td><span class="badge badge-info">Student</span></td><td>2</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-sm btn-ghost" onclick="showToast('User profile opened','')"><i class="ti ti-eye" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>John Smith</strong></td><td>STF-012</td><td>j.smith@aihe.edu.au</td><td><span class="badge badge-success">Staff</span></td><td>1</td><td>—</td><td><button class="btn btn-sm btn-ghost" onclick="showToast('User profile opened','')"><i class="ti ti-eye" aria-hidden="true"></i></button></td></tr>
+            <tr><td><strong>Maria Santos</strong></td><td>STU-088</td><td>m.santos@aihe.edu.au</td><td><span class="badge badge-info">Student</span></td><td>1</td><td><span class="badge badge-success">Approved</span></td><td><button class="btn btn-sm btn-ghost" onclick="showToast('User profile opened','')"><i class="ti ti-eye" aria-hidden="true"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-add-vehicle">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title"><i class="ti ti-car" aria-hidden="true"></i> Register new vehicle</span><button class="modal-close" onclick="document.getElementById('modal-add-vehicle').classList.remove('show')">×</button></div>
+    <div class="form-group"><label class="form-label">Plate number</label><input class="form-control" placeholder="e.g. DEF-9012"></div>
+    <div class="form-group"><label class="form-label">Vehicle type</label><select class="form-control"><option>Sedan</option><option>SUV</option><option>Motorcycle</option><option>Van</option><option>Truck</option></select></div>
+    <div class="form-group"><label class="form-label">Make</label><input class="form-control" placeholder="e.g. Toyota"></div>
+    <div class="form-group"><label class="form-label">Model</label><input class="form-control" placeholder="e.g. Vios"></div>
+    <div class="form-group"><label class="form-label">Colour</label><input class="form-control" placeholder="e.g. Black"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-add-vehicle').classList.remove('show')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-add-vehicle').classList.remove('show');showToast('Vehicle registered successfully!','')"><i class="ti ti-check" aria-hidden="true"></i> Register</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-bay">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title"><i class="ti ti-parking" aria-hidden="true"></i> Add new parking bay</span><button class="modal-close" onclick="document.getElementById('modal-add-bay').classList.remove('show')">×</button></div>
+    <div class="form-group"><label class="form-label">Bay number</label><input class="form-control" placeholder="e.g. A-25"></div>
+    <div class="form-group"><label class="form-label">Block</label><select class="form-control"><option>Block A — Engineering</option><option>Block B — Science</option><option>Block C — Main</option></select></div>
+    <div class="form-group"><label class="form-label">Bay type</label><select class="form-control"><option>Standard</option><option>PWD</option><option>Reserved</option><option>Motorcycle</option></select></div>
+    <div class="form-group"><label class="form-label">Initial status</label><select class="form-control"><option>Available</option><option>Maintenance</option></select></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-add-bay').classList.remove('show')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('modal-add-bay').classList.remove('show');showToast('Bay added successfully!','')"><i class="ti ti-check" aria-hidden="true"></i> Add bay</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-circle-check" aria-hidden="true"></i><span id="toast-msg"></span></div>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Australian Institute of Higher Education Smart Parking Management System</h2>
+
+<script>
+var selectedBay=null;
+
+var shieldSVG='<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L96 22 L96 62 C96 88 50 116 50 116 C50 116 4 88 4 62 L4 22 Z" fill="#1a6b13"/><text x="50" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="68" fill="white">A</text></svg>';
+
+function injectShields(){
+  var ids=['login-shield','admin-login-shield','reg-shield',
+    'nav-shield-dash','nav-shield-book','nav-shield-conf','nav-shield-veh',
+    'nav-shield-hist','nav-shield-pwd','nav-shield-adm','nav-shield-bays',
+    'nav-shield-abk','nav-shield-apwd','nav-shield-ausr',
+    'sb-shield-adm','sb-shield-bays','sb-shield-abk','sb-shield-apwd','sb-shield-ausr'];
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=shieldSVG;
+  });
+}
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function userNav(sid,btn){
+  go(sid);
+  if(btn){document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}
+}
+function adminNav(sid,btn){
+  go(sid);
+  if(btn){document.querySelectorAll('.sidebar-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}
+}
+function loginUser(){showToast('Welcome back, Jane!','');setTimeout(function(){go('screen-dashboard');buildDashGrid();},400);}
+function loginAdmin(){showToast('Admin session started','');setTimeout(function(){go('screen-admin');},400);}
+function registerUser(){showToast('Account created! Please sign in.','');setTimeout(function(){go('screen-login');},800);}
+function logOut(){showToast('Signed out successfully','warn');setTimeout(function(){go('screen-login');},500);}
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast show';
+  if(type==='error')t.classList.add('error');
+  else if(type==='warn')t.classList.add('warn');
+  setTimeout(function(){t.className='toast';},2800);
+}
+
+var bays=[
+  {n:'A-01',s:'available'},{n:'A-02',s:'occupied'},{n:'A-03',s:'available'},{n:'A-04',s:'occupied'},
+  {n:'A-05',s:'available'},{n:'A-06',s:'occupied'},{n:'A-07',s:'available'},{n:'A-08',s:'available'},
+  {n:'A-PWD',s:'pwd'},{n:'A-09',s:'occupied'},{n:'A-10',s:'available'},{n:'A-11',s:'available'},
+  {n:'A-12',s:'occupied'},{n:'A-13',s:'available'},{n:'A-14',s:'occupied'},{n:'A-15',s:'available'}
+];
+
+function buildDashGrid(){
+  var g=document.getElementById('dash-grid');if(!g)return;g.innerHTML='';
+  bays.forEach(function(b){
+    var d=document.createElement('div');d.className='bay '+b.s;
+    d.innerHTML='<div class="bay-num">'+b.n+'</div><div class="bay-type">'+b.s+'</div>';
+    g.appendChild(d);
+  });
+}
+function buildBookGrid(){
+  var g=document.getElementById('book-grid');if(!g)return;g.innerHTML='';
+  selectedBay=null;document.getElementById('btn-confirm-bay').disabled=true;
+  bays.forEach(function(b){
+    var d=document.createElement('div');d.className='bay '+b.s;
+    d.innerHTML='<div class="bay-num">'+b.n+'</div><div class="bay-type">'+b.s+'</div>';
+    if(b.s==='available'){
+      d.onclick=function(){
+        document.querySelectorAll('#book-grid .bay').forEach(function(x){x.classList.remove('selected');});
+        d.classList.add('selected');selectedBay=b.n;
+        document.getElementById('selected-bay-info').innerHTML='<i class="ti ti-check-circle" aria-hidden="true" style="color:var(--g600)"></i> Bay <strong>'+b.n+'</strong> selected';
+        document.getElementById('btn-confirm-bay').disabled=false;
+      };
+    }
+    g.appendChild(d);
+  });
+}
+function bookStep2(){document.getElementById('book-step1').style.display='none';document.getElementById('book-step2').style.display='block';document.getElementById('step1-label').className='step done';document.getElementById('step2-label').className='step active';buildBookGrid();}
+function bookBack(){document.getElementById('book-step1').style.display='block';document.getElementById('book-step2').style.display='none';document.getElementById('step1-label').className='step active';document.getElementById('step2-label').className='step';}
+function bookStep3(){if(!selectedBay)return;document.getElementById('book-step2').style.display='none';document.getElementById('book-step3').style.display='block';document.getElementById('step2-label').className='step done';document.getElementById('step3-label').className='step active';document.getElementById('confirm-bay-num').textContent=selectedBay;}
+function bookBack2(){document.getElementById('book-step2').style.display='block';document.getElementById('book-step3').style.display='none';document.getElementById('step2-label').className='step active';document.getElementById('step3-label').className='step';}
+function confirmBooking(){
+  var bay=selectedBay||'A-05';
+  var id='BK-'+Date.now().toString().slice(-8)+'-'+bay.replace('-','');
+  document.getElementById('conf-id').textContent=id;
+  document.getElementById('conf-bay').textContent=bay;
+  document.getElementById('book-step1').style.display='block';
+  document.getElementById('book-step2').style.display='none';
+  document.getElementById('book-step3').style.display='none';
+  document.getElementById('step1-label').className='step active';
+  document.getElementById('step2-label').className='step';
+  document.getElementById('step3-label').className='step';
+  selectedBay=null;showToast('Booking confirmed!','');setTimeout(function(){go('screen-confirmation');},400);
+}
+function filterHistory(btn,status){
+  document.querySelectorAll('.ftab').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  document.querySelectorAll('#history-body tr').forEach(function(tr){
+    tr.style.display=(status==='all'||tr.dataset.status===status)?'':'none';
+  });
+}
+function approvePWD(btn){var row=btn.closest('tr');row.querySelector('td:nth-child(6)').innerHTML='<span class="badge badge-success">Approved</span>';row.querySelector('td:last-child').innerHTML='—';showToast('PWD application approved. User notified.','');}
+function rejectPWD(btn){var row=btn.closest('tr');row.querySelector('td:nth-child(6)').innerHTML='<span class="badge badge-danger">Rejected</span>';row.querySelector('td:last-child').innerHTML='—';showToast('PWD application rejected. User notified.','error');}
+
+injectShields();
+buildDashGrid();
+</script>
